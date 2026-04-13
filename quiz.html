@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<div class="card">
+
+    <h2 id="question"></h2>
+
+    <button class="option" onclick="check('A')" id="A"></button>
+    <button class="option" onclick="check('B')" id="B"></button>
+    <button class="option" onclick="check('C')" id="C"></button>
+    <button class="option" onclick="check('D')" id="D"></button>
+
+    <p id="timer">Time: 10</p>
+
+</div>
+</div>
+
+<script>
+
+// sounds
+let correctSound = new Audio("https://www.soundjay.com/buttons/sounds/button-3.mp3");
+let wrongSound = new Audio("https://www.soundjay.com/buttons/sounds/button-10.mp3");
+
+// questions
+let questions = [
+    {q:"Which is input function in C?", A:"printf()", B:"scanf()", C:"cin", D:"gets()", correct:"B"},
+    {q:"Which symbol is pointer?", A:"&", B:"*", C:"#", D:"%", correct:"B"},
+    {q:"Which datatype stores decimal?", A:"int", B:"char", C:"float", D:"void", correct:"C"},
+    {q:"Which is comment?", A:"//", B:"#", C:"/* */", D:"Both A and C", correct:"D"}
+];
+
+let i = 0;
+let score = 0;
+let time = 10;
+let timer;
+
+// load question
+load();
+
+function load() {
+    resetOptions();
+    let q = questions[i];
+
+    question.innerText = q.q;
+    A.innerText = "A. " + q.A;
+    B.innerText = "B. " + q.B;
+    C.innerText = "C. " + q.C;
+    D.innerText = "D. " + q.D;
+
+    startTimer();
+}
+
+// timer
+function startTimer() {
+    time = 10;
+    document.getElementById("timer").innerText = "Time: " + time;
+
+    timer = setInterval(() => {
+        time--;
+        document.getElementById("timer").innerText = "Time: " + time;
+
+        if(time === 0) {
+            clearInterval(timer);
+            next();
+        }
+    }, 1000);
+}
+
+// check answer
+function check(ans) {
+    clearInterval(timer);
+
+    let correct = questions[i].correct;
+
+    if(ans === correct) {
+        document.getElementById(ans).classList.add("correct");
+        correctSound.play();
+        score++;
+    } else {
+        document.getElementById(ans).classList.add("wrong");
+        document.getElementById(correct).classList.add("correct");
+        wrongSound.play();
+    }
+
+    setTimeout(next, 1000);
+}
+
+// next question
+function next() {
+    i++;
+
+    if(i < questions.length) {
+        load();
+    } else {
+        saveScore();
+    }
+}
+
+// reset styles
+function resetOptions() {
+    ['A','B','C','D'].forEach(id => {
+        document.getElementById(id).classList.remove("correct","wrong");
+    });
+}
+
+// save score
+function saveScore() {
+    let name = localStorage.getItem("username");
+
+    let scores = JSON.parse(localStorage.getItem("scores")) || [];
+
+    scores.push({name:name, score:score});
+
+    localStorage.setItem("scores", JSON.stringify(scores));
+
+    alert("🎉 Quiz Finished! Your Score: " + score);
+
+    window.location.href = "score.html";
+}
+
+</script>
+
+</body>
+</html>

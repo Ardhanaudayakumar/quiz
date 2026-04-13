@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scoreboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+<div class="card">
+
+    <h2 class="title">SCOREBOARD 🏆</h2>
+
+    <div id="list"></div>
+
+    <br>
+    <button class="btn" onclick="goHome()">Back</button>
+
+</div>
+</div>
+
+<script>
+
+let scores = JSON.parse(localStorage.getItem("scores")) || [];
+
+let list = document.getElementById("list");
+
+if(scores.length === 0) {
+    list.innerHTML = "No scores yet!";
+} else {
+    scores.reverse().forEach((s) => {
+        let div = document.createElement("div");
+        div.className = "score-item";
+        div.innerText = s.name + " : " + s.score;
+        list.appendChild(div);
+    });
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
